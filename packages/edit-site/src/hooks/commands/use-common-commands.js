@@ -104,59 +104,52 @@ const getGlobalStylesResetCommands = () =>
 		};
 	};
 
-const getGlobalStylesOpenRevisionsCommands = () =>
-	function useGlobalStylesOpenRevisionsCommands() {
-		const { openGeneralSidebar } = unlock( useDispatch( editSiteStore ) );
-		const { setStylesPath } = unlock( useDispatch( editorStore ) );
-		const { params } = useLocation();
-		const { canvas = 'view' } = params;
-		const history = useHistory();
-		const hasRevisions = useSelect( ( select ) => {
-			const { getEntityRecord, __experimentalGetCurrentGlobalStylesId } =
-				select( coreStore );
-			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
-			const globalStyles = globalStylesId
-				? getEntityRecord( 'root', 'globalStyles', globalStylesId )
-				: undefined;
+function useGlobalStylesOpenRevisionsCommands() {
+	const { openGeneralSidebar } = unlock( useDispatch( editSiteStore ) );
+	const { setStylesPath } = unlock( useDispatch( editorStore ) );
+	const { params } = useLocation();
+	const { canvas = 'view' } = params;
+	const history = useHistory();
+	const hasRevisions = useSelect( ( select ) => {
+		const { getEntityRecord, __experimentalGetCurrentGlobalStylesId } =
+			select( coreStore );
+		const globalStylesId = __experimentalGetCurrentGlobalStylesId();
+		const globalStyles = globalStylesId
+			? getEntityRecord( 'root', 'globalStyles', globalStylesId )
+			: undefined;
 
-			return !! globalStyles?._links?.[ 'version-history' ]?.[ 0 ]?.count;
-		}, [] );
+		return !! globalStyles?._links?.[ 'version-history' ]?.[ 0 ]?.count;
+	}, [] );
 
-		const commands = useMemo( () => {
-			if ( ! hasRevisions ) {
-				return [];
-			}
+	const commands = useMemo( () => {
+		if ( ! hasRevisions ) {
+			return [];
+		}
 
-			return [
-				{
-					name: 'core/edit-site/open-styles-revisions',
-					label: __( 'Open style revisions' ),
-					icon: backup,
-					callback: ( { close } ) => {
-						close();
-						if ( canvas !== 'edit' ) {
-							history.navigate( '/styles?canvas=edit', {
-								transition: 'canvas-mode-edit-transition',
-							} );
-						}
-						openGeneralSidebar( 'edit-site/global-styles' );
-						setStylesPath( '/revisions' );
-					},
+		return [
+			{
+				name: 'core/edit-site/open-styles-revisions',
+				label: __( 'Open style revisions' ),
+				icon: backup,
+				callback: ( { close } ) => {
+					close();
+					if ( canvas !== 'edit' ) {
+						history.navigate( '/styles?canvas=edit', {
+							transition: 'canvas-mode-edit-transition',
+						} );
+					}
+					openGeneralSidebar( 'edit-site/global-styles' );
+					setStylesPath( '/revisions' );
 				},
-			];
-		}, [
-			history,
-			openGeneralSidebar,
-			setStylesPath,
-			hasRevisions,
-			canvas,
-		] );
+			},
+		];
+	}, [ history, openGeneralSidebar, setStylesPath, hasRevisions, canvas ] );
 
-		return {
-			isLoading: false,
-			commands,
-		};
+	return {
+		isLoading: false,
+		commands,
 	};
+}
 
 export function useCommonCommands() {
 	useCommandLoader( {
@@ -171,6 +164,6 @@ export function useCommonCommands() {
 
 	useCommandLoader( {
 		name: 'core/edit-site/open-styles-revisions',
-		hook: getGlobalStylesOpenRevisionsCommands(),
+		hook: useGlobalStylesOpenRevisionsCommands,
 	} );
 }

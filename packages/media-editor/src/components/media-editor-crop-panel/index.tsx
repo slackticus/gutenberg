@@ -17,9 +17,9 @@ import { useCropGestureHandlers } from '../../hooks/use-crop-gesture-handlers';
 import {
 	DEFAULT_ASPECT_RATIOS,
 	MAX_ZOOM,
-	MIN_ZOOM,
 	ORIGINAL_ASPECT_RATIO,
 } from '../../image-editor/core/constants';
+import { getMinZoom } from '../../image-editor/core/containment';
 import type { AspectRatioPreset } from '../../image-editor/core/constants';
 
 export interface MediaEditorCropPanelProps {
@@ -91,6 +91,7 @@ export default function MediaEditorCropPanel( {
 }: MediaEditorCropPanelProps ) {
 	const { state, setZoom } = useCropper();
 	const zoomGestureHandlers = useCropGestureHandlers();
+	const minZoom = getMinZoom( state );
 	const aspectRatioOptions = [
 		...DEFAULT_ASPECT_RATIOS.filter( ( preset ) => preset.value <= 0 ),
 		...( aspectRatioPresets ??
@@ -131,17 +132,17 @@ export default function MediaEditorCropPanel( {
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					label={ __( 'Zoom' ) }
-					min={ MIN_ZOOM }
+					min={ minZoom }
 					max={ MAX_ZOOM }
 					step={ 0.1 }
 					value={ state.zoom }
 					onChange={ ( value ) => {
 						onPlacementControlInteraction?.();
-						setZoom( typeof value === 'number' ? value : MIN_ZOOM );
+						setZoom( typeof value === 'number' ? value : minZoom );
 					} }
 					renderTooltipContent={ ( value ) => {
 						const zoom =
-							typeof value === 'number' ? value : MIN_ZOOM;
+							typeof value === 'number' ? value : minZoom;
 						return sprintf(
 							/* translators: %d: zoom level as a percentage. */
 							__( '%d%%' ),

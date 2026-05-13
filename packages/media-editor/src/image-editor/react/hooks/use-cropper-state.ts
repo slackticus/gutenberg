@@ -46,7 +46,7 @@ export interface UseCropperStateReturn {
 	 * `setCropRect` for the crop rectangle.
 	 */
 	setPan: ( pan: NormalizedPoint ) => void;
-	/** Set the zoom level. Clamped to [1, 10]. */
+	/** Set the zoom level. Clamped to the valid coverage range. */
 	setZoom: ( zoom: number ) => void;
 	/** Set zoom and pan together so focal-point zoom remains atomic. */
 	setZoomAtPoint: ( zoom: number, pan: NormalizedPoint ) => void;

@@ -1,12 +1,11 @@
 import { useLayoutEffect } from '@wordpress/element';
+import { useEnableWpCompatOverlaySlot } from '@wordpress/ui';
 import type { Decorator } from '@storybook/react-vite';
-import { useEnableWpCompatOverlaySlot } from './use-enable-wp-compat-overlay-slot';
 
 /**
  * Storybook decorator that opts a single story into the `@wordpress/ui`
- * compat overlay slot. Apply to stories that demonstrate slot behavior
- * (e.g., mixed-library Tooltip-inside-Modal stacking); leave stories
- * that reflect the dormant baseline untouched.
+ * compat overlay slot, scoped to its lifetime via a layout effect so
+ * navigating away from the decorated story closes the gate again.
  *
  * Combines two opt-in surfaces:
  *
@@ -30,10 +29,13 @@ import { useEnableWpCompatOverlaySlot } from './use-enable-wp-compat-overlay-slo
  * detaching mid-life would orphan still-mounted popups whose Portal
  * captured the slot reference at render time.
  *
- * Lives inside `@wordpress/ui` (rather than under root-level
- * `storybook/decorators/`) so per-component stories can import it as a
- * same-package file. The cross-library playground story imports it via
- * `packages/ui/...`, the normal upper-level → package direction.
+ * Kept private to the playground stories rather than exported from
+ * `@wordpress/ui` or shared via `storybook/decorators/`: the decorator
+ * mutates a window-level flag that's process-wide across the preview
+ * iframe, so applying it to per-component stories leaks the opt-in
+ * into every sibling story rendered on the same Storybook autodocs
+ * page. Living next to the single story that needs it keeps the
+ * surface area minimal and the leak-blast-radius to the playground.
  */
 export const WithWpCompatOverlaySlot: Decorator = ( Story ) => {
 	useEnableWpCompatOverlaySlot();

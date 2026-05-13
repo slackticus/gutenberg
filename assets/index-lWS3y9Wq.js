@@ -1,0 +1,1 @@
+import{r as a,a as r,c as o}from"./iframe-l07tBYhP.js";var s=a.forwardRef((function UnforwardedColorIndicator(a,s){const{className:c,colorValue:e,...n}=a;return r.jsx("span",{className:o("component-color-indicator",c),style:{background:e},ref:s,...n})}));s.displayName="ColorIndicator";var c=s;export{c};

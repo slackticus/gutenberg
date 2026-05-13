@@ -1,0 +1,1 @@
+import{c as r,u as t}from"./use-context-system-8LKjLAV-.js";import{P as o}from"./input-base-WV2v_U87.js";import{a as n}from"./iframe-l07tBYhP.js";var s=r((function UnconnectedInputControlSuffixWrapper(r,s){const p=t(r,"InputControlSuffixWrapper");return n.jsx(o,{...p,ref:s})}),"InputControlSuffixWrapper"),p=s;export{s as I,p as i};

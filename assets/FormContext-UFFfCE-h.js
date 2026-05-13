@@ -1,0 +1,1 @@
+import{r as e}from"./iframe-l07tBYhP.js";import{N as r}from"./useRenderElement-BBUK9BPw.js";const t=e.createContext({formRef:{current:{fields:new Map}},errors:{},clearErrors:r,validationMode:"onSubmit",submitAttemptedRef:{current:!1}});function useFormContext(){return e.useContext(t)}export{useFormContext as u};
